@@ -25,6 +25,16 @@
         (kind === "staff" ? "まだ従業員はいません。" : "まだ展示品はいません。最初の家族を待っています。") + "</p>";
       return;
     }
+    if (kind === "staff") {
+      box.innerHTML = list.map((m) => {
+        const photo = m.image
+          ? '<img class="face" src="' + esc(m.image) + '" alt="">'
+          : '<div class="face face-empty">' + esc((m.name || "?").slice(0, 1)) + "</div>";
+        return '<a class="card staff-card" href="member.html?id=' + encodeURIComponent(m.channelId || m.name) + '">' +
+          photo + '<p class="small">' + esc(m.division) + "</p><h3>" + esc(m.name) + "</h3></a>";
+      }).join("");
+      return;
+    }
     box.innerHTML = list.map((m) => {
       const title = esc(m.name) + (m.reading ? "（" + esc(m.reading) + "）" : "");
       const meta = [m.division, m.gender, m.height || m.type].filter(Boolean).join(" / ");
@@ -49,4 +59,32 @@
       return parts.join("");
     }).join("");
   });
+
+  const detailBox = document.querySelector("[data-member-detail]");
+  if (detailBox) {
+    const id = new URLSearchParams(location.search).get("id");
+    const m = members.find((x) => String(x.channelId) === id || x.name === id);
+    if (!m) {
+      detailBox.innerHTML = '<p class="empty">見つかりませんでした。</p>';
+    } else {
+      const title = esc(m.name) + (m.reading ? "（" + esc(m.reading) + "）" : "");
+      const meta = [m.division, m.gender, m.height || m.type].filter(Boolean).join(" / ");
+      const rel = (m.relationships || []).length
+        ? m.relationships.map((r) => r + "OK").join(" / ") : "なし";
+      const parts = [
+        "<h2>" + title + "</h2>", '<div class="rule"></div>',
+        m.image ? '<p style="text-align:center"><img class="wide" src="' + esc(m.image) + '" alt=""></p>' : "",
+        '<p class="small" style="text-align:center">' + esc(meta) + "<br>作者：" + esc(m.authorName) + "</p>",
+      ];
+      if (m.plotUrl) parts.push('<p style="text-align:center"><a href="' + esc(m.plotUrl) + '" target="_blank" rel="noopener"><strong>このプロットはこちら</strong></a></p>');
+      const sec = (h, v) => { if (v) parts.push("<h3>" + h + '</h3><p class="small">' + nl(v) + "</p>"); };
+      sec("外見", m.appearance); sec("就寝時", m.appearanceSleep); sec("起床時", m.appearanceWake);
+      sec("性格", m.personality); sec("来歴", m.history);
+      parts.push('<h3>関係構築</h3><p class="small">' + esc(rel) + "</p>");
+      sec("備考", m.note);
+      if (m.prompt) parts.push('<h3>外見プロンプト</h3><p class="prompt">' + esc(m.prompt) + "</p>");
+      if (m.promptSpare) parts.push('<p class="prompt">' + esc(m.promptSpare) + "</p>");
+      detailBox.innerHTML = parts.join("");
+    }
+  }
 })();
