@@ -1,0 +1,52 @@
+// Discordのキャラ登録と同期される名簿・目録データ（data/members.json）を描画する
+(async () => {
+  let members = [];
+  try {
+    const res = await fetch("data/members.json", { cache: "no-cache" });
+    if (res.ok) members = (await res.json()).members || [];
+  } catch (e) { /* データが無ければ空表示のまま */ }
+
+  const esc = (s) => String(s || "").replace(/[&<>"']/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const nl = (s) => esc(s).replace(/\n/g, "<br>");
+
+  // 展示室タブの件数
+  document.querySelectorAll("[data-count]").forEach((el) => {
+    const n = members.filter((m) => m.kind === "exhibit" && m.division === el.dataset.count).length;
+    el.textContent = n + "点";
+  });
+
+  document.querySelectorAll("[data-members]").forEach((box) => {
+    const kind = box.dataset.members;
+    const division = box.dataset.division || "";
+    const list = members.filter((m) => m.kind === kind && (!division || m.division === division));
+    if (!list.length) {
+      box.innerHTML = '<p class="empty">' +
+        (kind === "staff" ? "まだ従業員はいません。" : "まだ展示品はいません。最初の家族を待っています。") + "</p>";
+      return;
+    }
+    box.innerHTML = list.map((m) => {
+      const title = esc(m.name) + (m.reading ? "（" + esc(m.reading) + "）" : "");
+      const meta = [m.division, m.gender, m.height || m.type].filter(Boolean).join(" / ");
+      const rel = (m.relationships || []).length
+        ? m.relationships.map((r) => r + "OK").join(" / ") : "なし";
+      const parts = [
+        '<div class="card">',
+        "<h3>" + title + "</h3>",
+        '<p class="small">' + esc(meta) + "<br>作者：" + esc(m.authorName) + "</p>",
+      ];
+      if (m.plotUrl) parts.push('<p><a href="' + esc(m.plotUrl) + '" target="_blank" rel="noopener"><strong>このプロットはこちら</strong></a></p>');
+      if (m.appearance) parts.push('<p class="small">' + nl(m.appearance) + "</p>");
+      if (m.appearanceSleep) parts.push('<p class="small">就寝時：' + nl(m.appearanceSleep) + "</p>");
+      if (m.appearanceWake) parts.push('<p class="small">起床時：' + nl(m.appearanceWake) + "</p>");
+      if (m.personality) parts.push('<p class="small">' + nl(m.personality) + "</p>");
+      if (m.history) parts.push('<p class="small">' + nl(m.history) + "</p>");
+      parts.push('<p class="small">関係構築：' + esc(rel) + "</p>");
+      if (m.note) parts.push('<p class="small">' + nl(m.note) + "</p>");
+      if (m.prompt) parts.push('<p class="prompt">' + esc(m.prompt) + "</p>");
+      if (m.promptSpare) parts.push('<p class="prompt">' + esc(m.promptSpare) + "</p>");
+      parts.push("</div>");
+      return parts.join("");
+    }).join("");
+  });
+})();

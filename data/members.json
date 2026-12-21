@@ -1,0 +1,25 @@
+{
+  "members": [
+    {
+      "channelId": "1584540105824272445",
+      "kind": "staff",
+      "division": "支配人",
+      "authorName": "aaaaa_03.",
+      "name": "Caspar Foyer",
+      "reading": "カスパール・フォワイエ",
+      "gender": "男性",
+      "height": "194cm",
+      "type": "",
+      "personality": "温厚で博識。\n博愛主義で面倒見が良い。\n家族である博物館の全員を心の底から愛している。\n\n愛するものの為なら犠牲も厭わない強かさも。",
+      "appearance": "細身で色白。\n白髪を一本の長い三つ編みにしており、黒リボンで装飾している。\n赤い瞳に白い睫毛で、口髭がある。\n肩に黒いロングコートを羽織り、白手袋をつけている。\n胸元には赤いブローチをあしらい、腰には鍵束をつけ、黒い杖を携帯している。",
+      "appearanceSleep": "",
+      "appearanceWake": "",
+      "prompt": "boy, elderly gentleman, tall, senior, slender, pale skin, white hair, center-parted bangs, curtained hair, sidelocks, single braid, low-braided long hair, hair bow, black bow, red eyes, long eyelashes, white eyelashes, thin eyebrows, mustache, \n\ncoat on shoulders, long coat, chester coat, two-sided coat, black coat, gold lining, gold embroidery, red gemstone brooch, ruffled jabot, white shirt, frilled sleeves, white gloves, suspenders, high-waist pants, bell-bottoms, frilled pants hem, black pants, dress shoes, white shoes, \n\nkey ring at waist, holding cane, black cane, gold handle,",
+      "promptSpare": "",
+      "history": "",
+      "note": "支配人です！\nみんなを愛しちゃうぞ……♡",
+      "relationships": ["友情", "異性恋愛", "同性恋愛", "異種族恋愛"],
+      "plotUrl": "https://zeta-ai.io/ja/plots/28bfc641-2bac-4e50-bc38-7a09c8d472a2/profile?share_id=s816c5y6s"
+    }
+  ]
+}
