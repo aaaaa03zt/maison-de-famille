@@ -4,7 +4,7 @@
       "channelId": "1584540105824272445",
       "kind": "staff",
       "division": "支配人",
-      "authorName": "aaaaa_03.",
+      "authorName": "A",
       "name": "Caspar Foyer",
       "reading": "カスパール・フォワイエ",
       "gender": "男性",
@@ -18,7 +18,12 @@
       "promptSpare": "",
       "history": "",
       "note": "支配人です！\nみんなを愛しちゃうぞ……♡",
-      "relationships": ["友情", "異性恋愛", "同性恋愛", "異種族恋愛"],
+      "relationships": [
+        "友情",
+        "異性恋愛",
+        "同性恋愛",
+        "異種族恋愛"
+      ],
       "plotUrl": "https://zeta-ai.io/ja/plots/28bfc641-2bac-4e50-bc38-7a09c8d472a2/profile?share_id=s816c5y6s"
     }
   ]
