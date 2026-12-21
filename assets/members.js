@@ -36,10 +36,15 @@
       return;
     }
     box.innerHTML = list.map((m) => {
-      const title = esc(m.name) + (m.reading ? "（" + esc(m.reading) + "）" : "");
+      const title = m.reading
+        ? "<ruby>" + esc(m.name) + "<rt>" + esc(m.reading) + "</rt></ruby>"
+        : esc(m.name);
       const meta = [m.division, m.gender, m.height || m.type].filter(Boolean).join(" / ");
-      const rel = (m.relationships || []).length
-        ? m.relationships.map((r) => r + "OK").join(" / ") : "なし";
+      const relCats = ["犬猿", "友情", "異性恋愛", "同性恋愛", "異種族恋愛"];
+      const relTags = relCats.map((c) => {
+        const ok = (m.relationships || []).includes(c);
+        return '<span class="tag ' + (ok ? "tag-ok" : "tag-ng") + '">' + c + (ok ? " OK" : " NG") + "</span>";
+      }).join("");
       const parts = [
         '<div class="card">',
         "<h3>" + title + "</h3>",
@@ -67,24 +72,39 @@
     if (!m) {
       detailBox.innerHTML = '<p class="empty">見つかりませんでした。</p>';
     } else {
-      const title = esc(m.name) + (m.reading ? "（" + esc(m.reading) + "）" : "");
+      const title = m.reading
+        ? "<ruby>" + esc(m.name) + "<rt>" + esc(m.reading) + "</rt></ruby>"
+        : esc(m.name);
       const meta = [m.division, m.gender, m.height || m.type].filter(Boolean).join(" / ");
-      const rel = (m.relationships || []).length
-        ? m.relationships.map((r) => r + "OK").join(" / ") : "なし";
+      const relCats = ["犬猿", "友情", "異性恋愛", "同性恋愛", "異種族恋愛"];
+      const relTags = relCats.map((c) => {
+        const ok = (m.relationships || []).includes(c);
+        return '<span class="tag ' + (ok ? "tag-ok" : "tag-ng") + '">' + c + (ok ? " OK" : " NG") + "</span>";
+      }).join("");
       const parts = [
         "<h2>" + title + "</h2>", '<div class="rule"></div>',
         m.image ? '<p style="text-align:center"><img class="wide" src="' + esc(m.image) + '" alt=""></p>' : "",
         '<p class="small" style="text-align:center">' + esc(meta) + "<br>作者：" + esc(m.authorName) + "</p>",
+        '<p class="tags">' + relTags + "</p>",
       ];
-      if (m.plotUrl) parts.push('<p style="text-align:center"><a href="' + esc(m.plotUrl) + '" target="_blank" rel="noopener"><strong>このプロットはこちら</strong></a></p>');
+      if (m.plotUrl) parts.push('<p style="text-align:center"><a class="meet" href="' + esc(m.plotUrl) + '" target="_blank" rel="noopener">会いに行く</a></p>');
       const sec = (h, v) => { if (v) parts.push("<h3>" + h + '</h3><p class="small">' + nl(v) + "</p>"); };
       sec("外見", m.appearance); sec("就寝時", m.appearanceSleep); sec("起床時", m.appearanceWake);
       sec("性格", m.personality); sec("来歴", m.history);
-      parts.push('<h3>関係構築</h3><p class="small">' + esc(rel) + "</p>");
       sec("備考", m.note);
-      if (m.prompt) parts.push('<h3>外見プロンプト</h3><p class="prompt">' + esc(m.prompt) + "</p>");
-      if (m.promptSpare) parts.push('<p class="prompt">' + esc(m.promptSpare) + "</p>");
+      const promptBox = (label, v) =>
+        "<h3>" + label + '</h3><p class="prompt">' + esc(v) +
+        '</p><p><button class="copy" data-copy="' + esc(v) + '">コピー</button></p>';
+      if (m.prompt) parts.push(promptBox("外見プロンプト", m.prompt));
+      if (m.promptSpare) parts.push(promptBox("予備プロンプト", m.promptSpare));
       detailBox.innerHTML = parts.join("");
+      detailBox.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = "コピーしたよ"; }
+          catch (e) { btn.textContent = "コピーできなかった"; }
+          setTimeout(() => { btn.textContent = "コピー"; }, 2000);
+        });
+      });
     }
   }
 })();
