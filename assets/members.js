@@ -56,6 +56,7 @@
       if (m.appearanceWake) parts.push('<p class="small">起床時：' + nl(m.appearanceWake) + "</p>");
       if (m.personality) parts.push('<p class="small">' + nl(m.personality) + "</p>");
       if (m.history) parts.push('<p class="small">' + nl(m.history) + "</p>");
+      const rel = (m.relationships || []).length ? m.relationships.map((r) => r + "OK").join(" / ") : "なし";
       parts.push('<p class="small">関係構築：' + esc(rel) + "</p>");
       if (m.note) parts.push('<p class="small">' + nl(m.note) + "</p>");
       if (m.prompt) parts.push('<p class="prompt">' + esc(m.prompt) + "</p>");
