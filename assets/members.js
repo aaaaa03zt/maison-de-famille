@@ -117,3 +117,13 @@
     }
   }
 })();
+
+// Webアプリ用更新ボタン（右上）
+(() => {
+  const btn = document.createElement("button");
+  btn.textContent = "↻";
+  btn.setAttribute("aria-label", "更新");
+  btn.style.cssText = "position:fixed;top:14px;right:14px;z-index:50;width:42px;height:42px;border-radius:50%;border:1px solid #554a36;background:rgba(25,25,27,.85);color:var(--gold,#F7D59B);font-size:20px;cursor:pointer";
+  btn.addEventListener("click", () => location.reload());
+  document.body.appendChild(btn);
+})();
