@@ -10,11 +10,20 @@
     ],
     "headers": [
       {
-        "source": "**/*.@(webp|png|jpg|js|css)",
+        "source": "**/*.@(webp|png|jpg)",
         "headers": [
           {
             "key": "Cache-Control",
             "value": "public, max-age=604800"
+          }
+        ]
+      },
+      {
+        "source": "**/*.@(js|css|html)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
           }
         ]
       }
