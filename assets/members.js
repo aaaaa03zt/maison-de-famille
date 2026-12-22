@@ -31,7 +31,8 @@
           ? '<img class="face" src="' + esc(m.image) + '" alt="">'
           : '<div class="face face-empty">' + esc((m.name || "?").slice(0, 1)) + "</div>";
         return '<a class="card staff-card" href="member.html?id=' + encodeURIComponent(m.channelId || m.name) + '">' +
-          photo + '<p class="small">' + esc([m.division, m.type].filter(Boolean).join(" / ")) + "</p><h3>" + esc(m.name) + "</h3></a>";
+          photo + '<p class="small">' + esc([m.division, m.type].filter(Boolean).join(" / ")) + "</p><h3>" +
+          (m.reading ? "<ruby>" + esc(m.name) + "<rt>" + esc(m.reading) + "</rt></ruby>" : esc(m.name)) + "</h3></a>";
       }).join("");
       return;
     }
@@ -43,7 +44,8 @@
       const relCats = ["犬猿", "友情", "異性恋愛", "同性恋愛", "異種族恋愛"];
       const relTags = relCats.map((c) => {
         const ok = (m.relationships || []).includes(c);
-        return '<span class="tag ' + (ok ? "tag-ok" : "tag-ng") + '">' + c + (ok ? " OK" : " NG") + "</span>";
+        const short = { "異性恋愛": "異性", "同性恋愛": "同性", "異種族恋愛": "異種族" }[c] || c;
+        return '<span class="tag ' + (ok ? "tag-ok" : "tag-ng") + '">' + short + (ok ? " OK" : " NG") + "</span>";
       }).join("");
       const parts = [
         '<div class="card">',
@@ -80,7 +82,8 @@
       const relCats = ["犬猿", "友情", "異性恋愛", "同性恋愛", "異種族恋愛"];
       const relTags = relCats.map((c) => {
         const ok = (m.relationships || []).includes(c);
-        return '<span class="tag ' + (ok ? "tag-ok" : "tag-ng") + '">' + c + (ok ? " OK" : " NG") + "</span>";
+        const short = { "異性恋愛": "異性", "同性恋愛": "同性", "異種族恋愛": "異種族" }[c] || c;
+        return '<span class="tag ' + (ok ? "tag-ok" : "tag-ng") + '">' + short + (ok ? " OK" : " NG") + "</span>";
       }).join("");
       const parts = [
         "<h2>" + title + "</h2>", '<div class="rule"></div>',
