@@ -7,6 +7,17 @@
       "**/node_modules/**",
       "data/**",
       "README.md"
+    ],
+    "headers": [
+      {
+        "source": "**/*.@(webp|png|jpg|js|css)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=604800"
+          }
+        ]
+      }
     ]
   }
 }
