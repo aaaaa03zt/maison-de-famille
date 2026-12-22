@@ -25,13 +25,13 @@
         (kind === "staff" ? "まだ従業員はいません。" : "まだ展示品はいません。最初の家族を待っています。") + "</p>";
       return;
     }
-    if (kind === "staff") {
+    if (true) {
       box.innerHTML = list.map((m) => {
         const photo = m.image
           ? '<img class="face" src="' + esc(m.image) + '" alt="">'
           : '<div class="face face-empty">' + esc((m.name || "?").slice(0, 1)) + "</div>";
         return '<a class="card staff-card" href="member.html?id=' + encodeURIComponent(m.channelId || m.name) + '">' +
-          photo + '<p class="small">' + esc(m.division) + "</p><h3>" + esc(m.name) + "</h3></a>";
+          photo + '<p class="small">' + esc([m.division, m.type].filter(Boolean).join(" / ")) + "</p><h3>" + esc(m.name) + "</h3></a>";
       }).join("");
       return;
     }
@@ -99,6 +99,11 @@
       if (m.prompt) parts.push(promptBox("外見プロンプト", m.prompt));
       if (m.promptSpare) parts.push(promptBox("予備プロンプト", m.promptSpare));
       detailBox.innerHTML = parts.join("");
+      const back = document.querySelector("[data-back]");
+      if (back) {
+        const roomPages = { "ギャラリー": "exhibits-gallery.html", "キャビネ": "exhibits-cabinet.html", "アーカイブ": "exhibits-archive.html", "ブドワール": "exhibits-boudoir.html" };
+        if (m.kind === "exhibit") { back.href = roomPages[m.division] || "exhibits.html"; back.textContent = "展示品目録へ戻る"; }
+      }
       detailBox.querySelectorAll("[data-copy]").forEach((btn) => {
         btn.addEventListener("click", async () => {
           try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = "コピーしたよ"; }
