@@ -94,7 +94,7 @@
       if (m.plotUrl) parts.push('<p style="text-align:center"><a class="meet" href="' + esc(m.plotUrl) + '" target="_blank" rel="noopener">会いに行く</a></p>');
       const sec = (h, v) => { if (v) parts.push("<h3>" + h + '</h3><p class="small">' + nl(v) + "</p>"); };
       sec("外見", m.appearance); sec("就寝時", m.appearanceSleep); sec("起床時", m.appearanceWake);
-      sec("性格", m.personality); sec("来歴", m.history);
+      sec("呼び方", m.calling); sec("性格", m.personality); sec("来歴・備考", m.history);
       sec("備考", m.note);
       const promptBox = (label, v) =>
         "<h3>" + label + '</h3><p class="prompt">' + esc(v) +
