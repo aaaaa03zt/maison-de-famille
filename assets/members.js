@@ -134,3 +134,32 @@
   btn.addEventListener("click", () => { sessionStorage.removeItem("members-cache"); location.reload(); });
   document.body.appendChild(btn);
 })();
+
+// 展示室タブ: スクロール位置を保つ＋左右フリックで切り替え
+(() => {
+  const rooms = ["exhibits-gallery.html", "exhibits-cabinet.html", "exhibits-archive.html", "exhibits-boudoir.html"];
+  const here = location.pathname.split("/").pop();
+  const idx = rooms.indexOf(here);
+  if (idx < 0) return;
+  const saved = sessionStorage.getItem("room-scroll");
+  if (saved) { window.scrollTo(0, parseInt(saved, 10)); sessionStorage.removeItem("room-scroll"); }
+  const go = (i) => {
+    if (i < 0 || i >= rooms.length) return;
+    sessionStorage.setItem("room-scroll", String(window.scrollY));
+    location.href = rooms[i];
+  };
+  document.querySelectorAll(".tab").forEach((tab, i) => {
+    tab.addEventListener("click", (e) => { e.preventDefault(); go(i); });
+  });
+  let startX = null, startY = null;
+  document.addEventListener("touchstart", (e) => {
+    startX = e.touches[0].clientX; startY = e.touches[0].clientY;
+  }, { passive: true });
+  document.addEventListener("touchend", (e) => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    const dy = e.changedTouches[0].clientY - startY;
+    startX = null;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) go(idx + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+})();
