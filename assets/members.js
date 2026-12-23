@@ -156,3 +156,14 @@
   if (start > 0) requestAnimationFrame(() => go(start, false)); else setActive(0);
 })();
 
+
+// コピーボタン（共通）
+document.querySelectorAll("[data-copy]").forEach((btn) => {
+  if (btn.dataset.copyBound) return;
+  btn.dataset.copyBound = "1";
+  btn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = "コピーしたよ"; }
+    catch (e) { btn.textContent = "コピーできなかった"; }
+    setTimeout(() => { btn.textContent = "コピー"; }, 2000);
+  });
+});
