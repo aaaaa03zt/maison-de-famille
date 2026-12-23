@@ -110,11 +110,10 @@
       if (m.prompt) parts.push(promptBox("外見プロンプト", m.prompt));
       if (m.promptSpare) parts.push(promptBox("予備プロンプト", m.promptSpare));
       detailBox.innerHTML = parts.join("");
-      const back = document.querySelector("[data-back]");
-      if (back) {
-        const roomPages = { "ギャラリー": "exhibits-gallery.html", "キャビネ": "exhibits-cabinet.html", "アーカイブ": "exhibits-archive.html", "ブドワール": "exhibits-boudoir.html" };
+      const roomPages = { "ギャラリー": "exhibits-gallery.html", "キャビネ": "exhibits-cabinet.html", "アーカイブ": "exhibits-archive.html", "ブドワール": "exhibits-boudoir.html" };
+      document.querySelectorAll("[data-back]").forEach((back) => {
         if (m.kind === "exhibit") { back.href = roomPages[m.division] || "exhibits.html"; back.textContent = "展示品目録へ戻る"; }
-      }
+      });
       detailBox.querySelectorAll("[data-copy]").forEach((btn) => {
         btn.addEventListener("click", async () => {
           try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = "コピーしたよ"; }
