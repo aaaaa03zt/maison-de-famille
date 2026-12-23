@@ -2,8 +2,16 @@
 (async () => {
   let members = [];
   try {
-    const res = await fetch("https://aaaaa03zt.github.io/musee-de-famille/data/members.json?t=" + Date.now(), { cache: "no-store" });
-    if (res.ok) members = (await res.json()).members || [];
+    const cached = sessionStorage.getItem("members-cache");
+    if (cached) {
+      members = JSON.parse(cached);
+    } else {
+      const res = await fetch("https://aaaaa03zt.github.io/musee-de-famille/data/members.json?t=" + Date.now(), { cache: "no-store" });
+      if (res.ok) {
+        members = (await res.json()).members || [];
+        sessionStorage.setItem("members-cache", JSON.stringify(members));
+      }
+    }
   } catch (e) { /* データが無ければ空表示のまま */ }
 
   const esc = (s) => String(s || "").replace(/[&<>"']/g,
@@ -124,6 +132,6 @@
   btn.textContent = "↻";
   btn.setAttribute("aria-label", "更新");
   btn.style.cssText = "position:fixed;top:14px;right:14px;z-index:50;width:42px;height:42px;border-radius:50%;border:1px solid #554a36;background:rgba(25,25,27,.85);color:var(--gold,#F7D59B);font-size:20px;cursor:pointer";
-  btn.addEventListener("click", () => location.reload());
+  btn.addEventListener("click", () => { sessionStorage.removeItem("members-cache"); location.reload(); });
   document.body.appendChild(btn);
 })();
