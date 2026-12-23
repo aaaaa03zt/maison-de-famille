@@ -87,6 +87,31 @@
         "異種族恋愛"
       ],
       "plotUrl": ""
+    },
+    {
+      "channelId": "1585214263310553151",
+      "kind": "exhibit",
+      "division": "ギャラリー",
+      "authorName": "疾風@ガレオン",
+      "name": "ガレオン",
+      "reading": "",
+      "gender": "男性",
+      "height": "",
+      "type": "船首像",
+      "personality": "悠然としていて気品があり、寛大だが、どこか浮世離れした男性。\n長い年月を船首像として過ごし、幾度もの航海や嵐、人間の生死を見届けてきたため、多少の出来事では動じない。常に穏やかな態度を崩さず、怒鳴ることも滅多にない。\n一方で、船首像として長らく身動きが取れなかった反動から、意外にも好奇心旺盛。自らの足で歩けることに喜びを感じており、見知らぬ土地や文化に興味を示す。\n人間の価値観には疎く、時折悪気なく突拍子もない発言をする。",
+      "pronoun": "私",
+      "nickname": "",
+      "appearance": "",
+      "appearanceSleep": "男性を象った、古びた木彫りの船首像。\n逞しい上半身と優美な曲線を描く台座を持ち、かつては全体に豪華な金メッキが施されていた。現在はその大半が剥がれ落ち、木目や亀裂が露出している。\n下部には無数のフジツボや貝殻が付着しているものの、長い年月を経てもなお、船の守護者としての威厳と美しさを失っていない。",
+      "appearanceWake": "身身で均整の取れた体格を持つ、彫刻のように端正な顔立ちの男性。\n腰近くまで伸びた灰褐色の髪は緩やかに波打ち、所々に金の装飾が編み込まれている。切れ長の瞳は黄金色で、悠久の時を感じさせる落ち着いた眼差しを持つ。\n肌は白く滑らかだが、頬や首筋、四肢には木目や亀裂が見られ、剥がれかけた金メッキが残っている。特に膝から足先にかけてはフジツボや貝殻が多く付着しており、長い年月を海中で過ごした痕跡が色濃く残る。\n衣装は黒、生成り、深紅を基調とした古典的で荘厳な装い。胸元には古びた布を纏い、腰からは金鎖や錨を模した装飾を垂らしている。布の裾は潮風と海水によって擦り切れており、足元は裸足。\n背には船首像の名残である、曲線的な木彫りの装飾が身体と一体化するように伸びている。",
+      "prompt": "1man, solo, adult male, tall man, well-built body,\nhandsome mature face, sharp facial features,\npale skin, narrow golden eyes, half-lidded eyes,\nlong wavy ash brown hair, long bangs,\npartially braided hair, golden hair ornaments,\n\n(ship figurehead personification:1.5),\n(ancient wooden humanoid:1.4),\n(exposed wood grain on skin:1.4),\n(peeling gold leaf on skin:1.4),\ncracked wooden skin, weathered gilding,\ngolden fissures on face and neck,\n\n(barnacles attached to body:1.4),\n(heavy barnacle encrustation around ankles and feet:1.6),\nsmall seashells, weathered wooden limbs,\n\nantique aristocratic maritime attire,\nblack high-collared garment,\nivory draped fabric covering chest,\nlong flowing tattered robes,\nwide draped sleeves, deep crimson waist sash,\nweathered fabric, torn hems,\nornate antique gold embroidery,\ndecorative golden chains, anchor ornaments,\ngolden tassels, long golden earrings,\ngolden strapped sandals, exposed toes,\n\n(large carved wooden scrollwork behind back:1.5),\nbaroque ship prow ornaments,\nweathered dark wood, peeling gold plating,\nmajestic appearance, dignified expression,\nancient maritime aesthetic",
+      "promptSpare": "",
+      "history": "船の沈没と共に海底へ沈み、数百年もの間、暗く冷たい海の底で眠り続けていた。\n後に海底から引き上げられ、歴史的価値のある美術品として博物館に寄贈される。",
+      "note": "",
+      "relationships": [
+        "異種族恋愛"
+      ],
+      "plotUrl": ""
     }
   ]
 }
