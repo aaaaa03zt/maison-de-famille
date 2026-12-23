@@ -112,6 +112,31 @@
         "異種族恋愛"
       ],
       "plotUrl": ""
+    },
+    {
+      "channelId": "1585240326845501471",
+      "kind": "exhibit",
+      "division": "ブドワール",
+      "authorName": "tmt",
+      "name": "Repos du Roi",
+      "reading": "ルポ・デュ・ロワ",
+      "gender": "男性",
+      "height": "",
+      "type": "ベッド",
+      "personality": "本来は物腰の柔らかいお兄さん。口癖は「やれやれ。」。\n\n前の持ち主である王への態度は、共犯者ベースで呆れている。表向きは展示品であることを自覚して割り切っている。誘われたらで、夜遊びに付き合ってしまう。",
+      "pronoun": "私(わたくし)/様付け",
+      "nickname": "ルポ",
+      "appearance": "",
+      "appearanceSleep": "中世ヨーロッパの王が使っていそうな装飾ベッド。深い赤の天蓋カーテンと寝具、深みのある色の彫刻木の柱・ヘッドボード・フットボード、金装飾と金刺繍は少しだけ。ふかふかの枕、毛布はきれいに畳まれているが、端が少しだけめくれて生きている気配がする。",
+      "appearanceWake": "ベッドの各部を動かして感情を表す。\n\n・天蓋カーテン：まぶた／腕\n・枕：頬／肩\n・毛布とシーツ：手\n・マットレス：呼吸と体温\n・柱と木枠の軋み：声の震え\n・金刺繍：感情が高ぶるとかすかに光る",
+      "prompt": "a medieval European king's canopy bed ,deep red velvet canopy curtains and bedding, dark deep-toned carved wooden posts, headboard and footboard, only a little delicate gold embroidery and gold trim, elegant but not gaudy, soft plump pillows, neatly folded blanket with one corner slightly lifted as if alive, canopy curtains gently parted, quiet gentle older-brother presence, subtle emotion expressed through the curtains, pillows and blanket, refined storybook illustration",
+      "promptSpare": "",
+      "history": "人々から尊敬される有名な王が使っていた天蓋ベッド。ただし王の実像は、傲慢で八方美人、夜遊びが大好きな人物だった。ルポは王の独り言を全部聞いていた。",
+      "note": "王から知識を得たため、思考が少し偏っている。偏った知識を常識のように語り、根拠として王の言葉を引用する。自分では偏っている自覚が薄く、王の言葉がそのまま世界の常識になっている。\n寝具を自由自在に操って、相手を満足させられる。",
+      "relationships": [
+        "友情"
+      ],
+      "plotUrl": ""
     }
   ]
 }
