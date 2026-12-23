@@ -135,31 +135,23 @@
   document.body.appendChild(btn);
 })();
 
-// 展示室タブ: スクロール位置を保つ＋左右フリックで切り替え
+// 展示室カルーセル: フリックで横移動、タブと連動
 (() => {
-  const rooms = ["exhibits-gallery.html", "exhibits-cabinet.html", "exhibits-archive.html", "exhibits-boudoir.html"];
-  const here = location.pathname.split("/").pop();
-  const idx = rooms.indexOf(here);
-  if (idx < 0) return;
-  const saved = sessionStorage.getItem("room-scroll");
-  if (saved) { window.scrollTo(0, parseInt(saved, 10)); sessionStorage.removeItem("room-scroll"); }
-  const go = (i) => {
-    if (i < 0 || i >= rooms.length) return;
-    sessionStorage.setItem("room-scroll", String(window.scrollY));
-    location.href = rooms[i];
+  const rooms = document.querySelector(".rooms");
+  if (!rooms) return;
+  const tabs = [...document.querySelectorAll("[data-room]")];
+  const slugs = ["gallery", "cabinet", "archive", "boudoir"];
+  const setActive = (i) => tabs.forEach((tab, j) => tab.classList.toggle("active", i === j));
+  const go = (i, smooth = true) => {
+    rooms.scrollTo({ left: i * rooms.clientWidth, behavior: smooth ? "smooth" : "auto" });
+    setActive(i);
   };
-  document.querySelectorAll(".tab").forEach((tab, i) => {
-    tab.addEventListener("click", (e) => { e.preventDefault(); go(i); });
-  });
-  let startX = null, startY = null;
-  document.addEventListener("touchstart", (e) => {
-    startX = e.touches[0].clientX; startY = e.touches[0].clientY;
+  tabs.forEach((tab, i) => tab.addEventListener("click", (e) => { e.preventDefault(); go(i); }));
+  let timer;
+  rooms.addEventListener("scroll", () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => setActive(Math.round(rooms.scrollLeft / rooms.clientWidth)), 60);
   }, { passive: true });
-  document.addEventListener("touchend", (e) => {
-    if (startX === null) return;
-    const dx = e.changedTouches[0].clientX - startX;
-    const dy = e.changedTouches[0].clientY - startY;
-    startX = null;
-    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) go(idx + (dx < 0 ? 1 : -1));
-  }, { passive: true });
+  const start = slugs.indexOf(location.hash.slice(1));
+  if (start > 0) requestAnimationFrame(() => go(start, false)); else setActive(0);
 })();
