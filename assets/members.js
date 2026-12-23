@@ -156,38 +156,3 @@
   if (start > 0) requestAnimationFrame(() => go(start, false)); else setActive(0);
 })();
 
-// 上部フリックで従業員名簿⇔展示品目録
-(() => {
-  const here = location.pathname.split("/").pop();
-  const target = here === "staff.html" ? "exhibits-gallery.html"
-    : here === "exhibits-gallery.html" ? "staff.html" : null;
-  if (!target) return;
-  const dir = here === "staff.html" ? -1 : 1; // 左フリックで目録へ、右フリックで名簿へ
-  let startX = null, startY = null;
-  const zone = (y) => y < 320;
-  document.addEventListener("touchstart", (e) => {
-    if (!zone(e.touches[0].clientY)) return;
-    startX = e.touches[0].clientX; startY = e.touches[0].clientY;
-  }, { passive: true });
-  document.addEventListener("touchmove", (e) => {
-    if (startX === null) return;
-    const dx = e.touches[0].clientX - startX;
-    if (Math.sign(dx) === dir) document.body.style.transform = `translateX(${dx * 0.35}px)`;
-  }, { passive: true });
-  document.addEventListener("touchend", (e) => {
-    if (startX === null) return;
-    const dx = e.changedTouches[0].clientX - startX;
-    const dy = e.changedTouches[0].clientY - startY;
-    startX = null;
-    if (Math.sign(dx) === dir && Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-      document.body.style.transition = "transform .25s ease, opacity .25s ease";
-      document.body.style.transform = `translateX(${dir * 60}px)`;
-      document.body.style.opacity = "0";
-      setTimeout(() => { location.href = target; }, 240);
-    } else {
-      document.body.style.transition = "transform .2s ease";
-      document.body.style.transform = "";
-      setTimeout(() => { document.body.style.transition = ""; }, 220);
-    }
-  }, { passive: true });
-})();
