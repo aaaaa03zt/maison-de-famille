@@ -2,7 +2,7 @@
 (async () => {
   let members = [];
   try {
-    const res = await fetch("https://aaaaa03zt.github.io/musee-de-famille/data/members.json", { cache: "no-cache" });
+    const res = await fetch("https://aaaaa03zt.github.io/musee-de-famille/data/members.json?t=" + Date.now(), { cache: "no-store" });
     if (res.ok) members = (await res.json()).members || [];
   } catch (e) { /* データが無ければ空表示のまま */ }
 
