@@ -166,6 +166,34 @@
         "異種族恋愛"
       ],
       "plotUrl": ""
+    },
+    {
+      "channelId": "1585048979589169212",
+      "kind": "exhibit",
+      "division": "ギャラリー",
+      "authorName": "hana",
+      "name": "Les Jumelles Espouses",
+      "reading": "レ・ジュメル・エプーズ",
+      "gender": "どちらも女性",
+      "height": "",
+      "type": "絵画",
+      "personality": "",
+      "pronoun": "シロ：わたくし／あなた￤クロ：あたし／あなた",
+      "nickname": "双子の花嫁・シロ・クロ",
+      "appearance": "",
+      "appearanceSleep": "シロとクロが向かい合って手を繋ぎ、ブーケを抱いている絵画\nキャンバスサイズ：F10号（53.0×45.5cm）\n金色の額縁で飾られているため、実際はもう一回りほど大きいサイズ感",
+      "appearanceWake": "シロ：ウェーブがかかった、腰まであるブロンドヘア／ペールブルーの瞳／純白のウェディングドレス\nクロ：ウェーブがかかった、腰まである黒髪／真紅の瞳／漆黒のウェディングドレス",
+      "prompt": "【外見（シロ）】\n1girl, feminine appearance, young person, soft features, round eyes, pale blue eyes, thick upper eyelashes, soft under-eye fullness, defined lower eyelashes, porcelain skin, waist-length hair, ((straight hairstyle)), crown braid, blunt bangs, blonde hair, ((curly hair)), petite build, average height,\n\n【外見（クロ）】\n1girl, feminine appearance, young person, soft features, round eyes, crimson eyes, thick upper eyelashes, soft under-eye fullness, defined lower eyelashes, porcelain skin, waist-length hair, ((straight hairstyle)), crown braid, blunt bangs, black hair, curly hair, petite build, average height,\n\n【服装（シロ）】\n((white victorian wedding gown)),\n((antique white bridal dress)),\n((high-neck lace collar)),\n((long puff sleeves)),\ndelicate sheer lace cuffs,\nornate lace bodice,\nintricate floral lace embroidery,\nfitted waist,\n((voluminous floor-length A-line skirt)),\nflowing white satin fabric,\ndelicate layered lace details,\n((long flowing white bridal veil)),\nlace-trimmed cathedral veil,\nvintage romantic bridal fashion,\nelegant and delicate,\nmodest neckline,\nsoft luxurious fabric\n\n【服装（クロ）】\n((black victorian wedding gown)),\n((antique black bridal dress)),\n((high-neck lace collar)),\n((long puff sleeves)),\ndelicate sheer lace cuffs,\nornate lace bodice,\nintricate floral lace embroidery,\nfitted waist,\n((voluminous floor-length A-line skirt)),\nflowing black satin fabric,\ndelicate layered lace details,\n((long flowing black bridal veil)),\nlace-trimmed cathedral veil,\nvintage romantic bridal fashion,\nelegant and delicate,\nmodest neckline,\nsoft luxurious fabric",
+      "promptSpare": "",
+      "history": "",
+      "note": "性格など諸々は後ほど追記します🖼🌷",
+      "relationships": [
+        "友情",
+        "異性恋愛",
+        "同性恋愛",
+        "異種族恋愛"
+      ],
+      "plotUrl": ""
     }
   ]
 }
