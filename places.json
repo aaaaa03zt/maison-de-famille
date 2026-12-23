@@ -1,0 +1,51 @@
+{
+  "title": "Musée de Famille 館内案内図",
+  "note": "各場所の背景プロンプトです。※イメージ画像は image のURL。",
+  "places": [
+    {
+      "name": "ギャラリー",
+      "image": "https://musee-de-famille.web.app/assets/place-gallery.webp",
+      "backgroundPrompt": "ivory walls, wooden floor, paintings and sculptures, soft spotlights, quiet museum gallery"
+    },
+    {
+      "name": "キャビネ",
+      "image": "https://musee-de-famille.web.app/assets/place-cabinet.webp",
+      "backgroundPrompt": "olive green walls, wooden furniture, display cases and shelves with taxidermy and specimens, soft indirect light"
+    },
+    {
+      "name": "アーカイブ",
+      "image": "https://musee-de-famille.web.app/assets/place-archive.webp",
+      "backgroundPrompt": "deep brown walls, wooden panels, armor, weapons and old documents on stands and in display cases, warm wall lights"
+    },
+    {
+      "name": "ブドワール",
+      "image": "https://musee-de-famille.web.app/assets/place-boudoir.webp",
+      "backgroundPrompt": "pale rose beige walls, upholstered furniture, dolls and instruments on shelves, display cases, warm indirect light"
+    },
+    {
+      "name": "従業員控室",
+      "image": "https://musee-de-famille.web.app/assets/place-staff-room.webp",
+      "backgroundPrompt": "beige walls, sofa, table, lockers, simple practical staff room"
+    },
+    {
+      "name": "修復室",
+      "image": "https://musee-de-famille.web.app/assets/place-restoration.webp",
+      "backgroundPrompt": "off-white walls, bright clean room, wide workbench, repair tools and shelves, work lights"
+    },
+    {
+      "name": "収蔵庫",
+      "image": "https://musee-de-famille.web.app/assets/place-storage.webp",
+      "backgroundPrompt": "greige walls, movable shelves, storage cases and cabinets, quiet orderly storage room"
+    },
+    {
+      "name": "支配人室",
+      "image": "https://musee-de-famille.web.app/assets/place-director.webp",
+      "backgroundPrompt": "deep bordeaux and dark brown walls, ebony door, large wooden desk, bookshelves, fireplace, lamp"
+    },
+    {
+      "name": "中庭",
+      "image": "https://musee-de-famille.web.app/assets/place-courtyard.webp",
+      "backgroundPrompt": "seasonal flowers, low shrubs, stone path, flower beds, benches, soft garden lights at night"
+    }
+  ]
+}

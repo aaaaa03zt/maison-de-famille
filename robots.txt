@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# AI向け案内: https://musee-de-famille.web.app/llms.txt

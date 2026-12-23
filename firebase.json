@@ -6,7 +6,8 @@
       "**/.*",
       "**/node_modules/**",
       "data/**",
-      "README.md"
+      "README.md",
+      "make-places-json.py"
     ],
     "headers": [
       {
@@ -19,7 +20,7 @@
         ]
       },
       {
-        "source": "**/*.@(js|css|html)",
+        "source": "**/*.@(js|css|html|txt|json)",
         "headers": [
           {
             "key": "Cache-Control",

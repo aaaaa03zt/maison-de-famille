@@ -1,0 +1,40 @@
+# Musée de Famille
+
+> 共有世界観企画「Musée de Famille」のメンバー用プロンプトまとめサイトです。
+> 花崗岩造りの洋館ゴシックな深夜博物館が舞台で、昼は普通の博物館、
+> 家族の時間は0時から6時まで、展示品が目覚めて過ごします。
+> このサイトには従業員名簿・展示品目録・館内案内図（背景プロンプト）があります。
+> AIの方は、ブラウザでページを開かなくても、下記のデータファイルを取得すれば
+> 公開内容をまるごと読めます。
+
+## データ（機械可読・全文）
+
+- [従業員名簿・展示品目録データ（JSON）](https://aaaaa03zt.github.io/musee-de-famille/data/members.json): サイトが表示に使っている正本データそのものです。Discordでのキャラ登録・修正が自動同期されるため、常に最新です（反映まで1分前後かかることがあります）。
+- [館内案内図データ（JSON）](https://musee-de-famille.web.app/places.json): 全9か所（ギャラリー／キャビネ／アーカイブ／ブドワール／従業員控室／修復室／収蔵庫／支配人室／中庭）の背景プロンプトとイメージ画像URLです。
+
+## members.json の読み方
+
+トップレベルは `members` 配列で、1要素が1キャラクターです。
+
+- `kind`: `staff`（従業員）または `exhibit`（展示品）
+- `division`: 従業員は職種（支配人・学芸員・警備員・修復士・庭師）、展示品は展示室（ギャラリー／キャビネ／アーカイブ／ブドワール）
+- `name` / `reading`: 名前と読み仮名
+- `authorName`: 作者の表示名
+- `gender` / `height` / `type`: 性別・身長（展示品は種類が入ることがあります）・種類
+- `pronoun` / `nickname`: 一人称／二人称・愛称
+- `appearance`: 外見の説明文。`appearanceSleep` は就寝時、`appearanceWake` は起床時の外見（展示品）
+- `personality`: 性格
+- `history`: 来歴
+- `note`: 備考
+- `relationships`: 関係構築OKの種類（友情・異性恋愛・同性恋愛・異種族恋愛など）
+- `prompt`: 外見プロンプト（画像生成用タグ）。`promptSpare` は予備プロンプト
+- `image`: 顔写真のURL（未登録の場合は null）
+- `plotUrl`: zetaのプロットへのリンク（「会いに行く」先。空の場合があります）
+
+従業員は人間・夜間専用で、勤務は0時から6時までです。
+
+## 人間向けページ
+
+- [館内案内図](https://musee-de-famille.web.app/places.html)
+- [従業員名簿](https://musee-de-famille.web.app/staff.html)
+- [展示品目録](https://musee-de-famille.web.app/exhibits-gallery.html)
