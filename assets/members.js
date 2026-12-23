@@ -31,7 +31,7 @@
           ? '<img class="face" src="' + esc(m.image) + '" alt="">'
           : '<div class="face face-empty">' + esc((m.name || "?").slice(0, 1)) + "</div>";
         return '<a class="card staff-card" href="member.html?id=' + encodeURIComponent(m.channelId || m.name) + '">' +
-          photo + '<p class="small">' + esc([m.division, m.type].filter(Boolean).join(" / ")) + "</p><h3>" +
+          photo + '<p class="small">' + esc(m.kind === "exhibit" ? (m.type || "") : m.division) + "</p><h3>" +
           (m.reading ? "<ruby>" + esc(m.name) + "<rt>" + esc(m.reading) + "</rt></ruby>" : esc(m.name)) + "</h3></a>";
       }).join("");
       return;
