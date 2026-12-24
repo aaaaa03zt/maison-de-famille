@@ -1,0 +1,30 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Musée de Famille</title><style>
+:root{--bg:#19191b;--gold:#F7D59B;--cream:#f5ebd7;--muted:#cdb995;--card:#2a2a2c}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font-family:"Hiragino Mincho ProN","Yu Mincho",serif;line-height:1.9}header{text-align:center;padding:56px 20px 28px;border-bottom:1px solid rgba(247,213,155,.18)}main{max-width:760px;margin:auto;padding:28px 20px 70px}h2{color:var(--gold);text-align:center;font-weight:500;letter-spacing:.2em}.rule{width:180px;height:1px;background:var(--gold);margin:16px auto}.lead{text-align:center;color:var(--muted);max-width:640px;margin:14px auto 30px}.grid{columns:2;column-gap:14px}.card{break-inside:avoid;margin-bottom:14px}.grid>*{min-width:0}.card{display:block;text-decoration:none;background:var(--card);border:1px solid #554a36;border-radius:16px;overflow:hidden}.face{width:100%;height:auto;display:block}.face-empty{aspect-ratio:4/5}.face-empty{display:flex;align-items:center;justify-content:center;background:#19191a;color:var(--gold);font-size:64px}.small{color:var(--muted);font-size:14px;margin:10px 14px 2px}.card h3{color:var(--cream);margin:0 14px 2px;font-size:.95em;letter-spacing:0;overflow-wrap:anywhere;min-height:2.6em;line-height:1.5}.author{color:var(--muted);font-size:12px;margin:0 14px 14px}footer{text-align:center;color:var(--muted);padding:36px}.empty{grid-column:1/-1;text-align:center;color:var(--muted)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:480px;margin:0 auto 28px}.tab{background:none;border:1px solid #554a36;border-radius:14px;padding:10px;color:var(--muted);font:inherit;cursor:pointer}.tab.active{background:#3a3325;border-color:var(--gold);color:#fff2d8}</style><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><meta name="theme-color" content="#19191b"></head><body>
+<header><img src="assets/logo.png" alt="Musée de Famille" style="width:min(520px,90%)"></header>
+<main><section><h2>プロット一覧</h2><div class="rule"></div>
+<p class="lead">深夜0時、展示品たちが目覚める博物館。<br>ここは家族たちのプロットへの入口です。</p>
+<div class="tabs"><button class="tab active" id="tab-staff">従業員</button><button class="tab" id="tab-exhibits">展示品</button></div>
+<div class="grid" id="staff"><p class="empty">読み込み中です。</p></div>
+<div class="grid" id="exhibits" style="display:none"></div></section></main>
+<footer>Musée de Famille</footer>
+<script>
+fetch('https://aaaaa03zt.github.io/musee-de-famille/data/members.json?t='+Date.now(),{cache:'no-store'})
+.then(r=>r.json()).then(d=>{
+  const ms=(d.members||[]).filter(m=>m.plotUrl);
+  const card=m=>{
+    const face=m.image?`<img class="face" src="${m.image}" alt="">`:`<div class="face face-empty">${(m.name||'?').charAt(0)}</div>`;
+    const role=m.division;
+    return `<a class="card" href="${m.plotUrl}" target="_blank" rel="noopener">${face}<p class="small">${role}</p><h3>${m.name}</h3><p class="author">${m.authorName||''}</p></a>`;
+  };
+  const staff=ms.filter(m=>m.kind==='staff'), ex=ms.filter(m=>m.kind!=='staff');
+  document.getElementById('staff').innerHTML=staff.length?staff.map(card).join(''):'<p class="empty">まだいません。</p>';
+  document.getElementById('exhibits').innerHTML=ex.length?ex.map(card).join(''):'<p class="empty">まだいません。</p>';
+}).catch(()=>{document.getElementById('staff').innerHTML='<p class="empty">読み込めませんでした。</p>';});
+const show=k=>{document.getElementById('staff').style.display=k==='staff'?'':'none';
+document.getElementById('exhibits').style.display=k==='exhibits'?'':'none';
+document.getElementById('tab-staff').classList.toggle('active',k==='staff');
+document.getElementById('tab-exhibits').classList.toggle('active',k==='exhibits');};
+document.getElementById('tab-staff').onclick=()=>show('staff');
+document.getElementById('tab-exhibits').onclick=()=>show('exhibits');
+</script></body></html>
