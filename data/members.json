@@ -197,6 +197,35 @@
       ],
       "plotUrl": "",
       "image": "https://aaaaa03zt.github.io/musee-de-famille/images/faces/1585048979589169212.png?v=1585281035724390601"
+    },
+    {
+      "channelId": "1585531327040589844",
+      "kind": "exhibit",
+      "division": "キャビネ",
+      "authorName": "うえ",
+      "name": "Aliza",
+      "reading": "アリザ",
+      "gender": "",
+      "height": "",
+      "type": "透明標本",
+      "personality": "ツン多めのツンデレ。\n自分の容姿に自信を持っている。",
+      "pronoun": "ボク/キミ",
+      "nickname": "",
+      "appearance": "",
+      "appearanceSleep": "",
+      "appearanceWake": "",
+      "prompt": "boy,slender male body,feminine atmosphere,\nwavy long hair,reddish purple hair,right side parted hair,curtain bangs,swept bangs,\ntsurime,long eyelashes,yellow eyes,red pupils,\nwhite lace big ribbon around the neck,white cropped jacket,collared jacket,bishop sleeves,long cuffs,\nhigh-waist opaque solid white pants completely covering the pelvis and legs,bell-bottom,side slit hem,\ndull gold double waist buttons,white loafers,\n1.5::transparent specimen motif, pale light blue semi-transparent torso above the waistband, cleared translucent tissue,purple stained rib cage and spine clearly visible inside the torso::, anatomically accurate rib cage and spine only, symmetrical rib cage with each rib in its correct position, sternum in the center of the chest, collarbones at the top of the torso, spine aligned straight down the center and ending above the waistband, individual vertebrae,visible bones contained inside the torso silhouette above the waistband, no internal organs,\n-1::pelvic bones, skeleton visible through pants, transparent pants, leg bones::",
+      "promptSpare": "",
+      "history": "あまり記憶がない。",
+      "note": "",
+      "relationships": [
+        "犬猿",
+        "友情",
+        "異性恋愛",
+        "同性恋愛",
+        "異種族恋愛"
+      ],
+      "plotUrl": ""
     }
   ]
 }
