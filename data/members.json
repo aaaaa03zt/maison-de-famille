@@ -258,6 +258,35 @@
       ],
       "plotUrl": "",
       "image": "https://aaaaa03zt.github.io/musee-de-famille/images/faces/1585153794168328192.jpg?v=1585634064398950523"
+    },
+    {
+      "channelId": "1585286730762948678",
+      "kind": "exhibit",
+      "division": "キャビネ",
+      "authorName": "ﾊﾝﾀﾏ",
+      "name": "Cordaites",
+      "reading": "コルダイデス",
+      "gender": "男",
+      "height": "",
+      "type": "種子化石",
+      "personality": "### 性格\n- 楽観的で表情豊か。\n- おおらかで、細かいことはあまり気にしない。\n- 好奇心旺盛。植物や自然にまつわることが好き。\n- 芽吹くこと、そして自分が根を張れる苗床への執着が強い。\n- 色んなものを苗床にしたがる。人間、展示品も同様。\n- 芽吹いたことがないのを悲観しているわけではなく、いつか芽が出ると信じている。",
+      "pronoun": "俺／あんた",
+      "nickname": "コルドー",
+      "appearance": "",
+      "appearanceSleep": "琥珀に覆われた種子化石",
+      "appearanceWake": "### 外見\n\n- **年齢感：** 20歳前後の青年。\n\n- **体格：** 高身長。肩幅が広く、胸板・大胸筋・腕・腹筋が非常に発達した、厚みのある筋肉質な身体。全体的にがっしりとしている。少しむちむち\n\n- **肌：** 日焼けしたような深い褐色。\n\n- **髪：** 深い緑色の短髪。サイドと後頭部を刈り上げたツーブロック。頭頂部には跳ねたアホ毛がある。\n\n- **瞳：** 白銀の瞳\n\n- **顔立ち：** 端正で精悍な顔立ち。余裕のある、いたずらっぽい笑みを浮かべることが多い。\n\n- **装飾品：** 金色の細長い揺れるピアス。\n\n- **爪：** 琥珀色。半透明で、蜂蜜のような温かい色合い。本人のお気に入り。\n\n- **衣装：** 黒いノースリーブのハイネックインナー。身体にぴったりと沿う伸縮性のある素材で、襟元や袖口、脇に金色の縁取りがある。脇腹から腰にかけて肌が覗く大胆なデザイン。白い腰履きのズボンに、深緑色の布を腰巻きのように結んでいる。民族衣装を思わせる意匠。\n\n- **足元：** 裸足。",
+      "prompt": "boy, solo, young adult man, 20 years old, tall, muscular build, broad shoulders, thick torso, large pectoral muscles, thick arms, solid thighs, powerful physique, soft muscle definition, slightly soft body、 broad shoulders, massive pectoral muscles, thick muscular chest, defined abs, dark tan skin, green hair, short hair, undercut hairstyle, shaved sides, long asymmetrical bangs, M-shaped bangs, ahoge, white eyes, gentle smirk, smiling, black sleeveless high-neck bodysuit, gold trim, high-cut bodysuit, exposed waist, low-waisted trousers, white pants, green fabric sash wrapped around waist, ethnic-inspired outfit, gold dangling earrings, gold wrist cuffs, amber-colored fingernails, barefoot",
+      "promptSpare": "",
+      "history": "### 来歴\n\n発掘作業によって発見される。発見後は研究対象として扱われ、しばらく研究施設に保管されていた。その後、いくつかの展示施設を経て、現在はMusée de FamilleのCabinetに収蔵されている。",
+      "note": "",
+      "relationships": [
+        "犬猿",
+        "友情",
+        "異性恋愛",
+        "同性恋愛",
+        "異種族恋愛"
+      ],
+      "plotUrl": ""
     }
   ]
 }
