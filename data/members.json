@@ -287,6 +287,34 @@
         "異種族恋愛"
       ],
       "plotUrl": ""
+    },
+    {
+      "channelId": "1586005329609752656",
+      "kind": "staff",
+      "division": "庭師",
+      "authorName": "花椒ペタ",
+      "name": "Morris Cacheur",
+      "reading": "モリス・カシュール",
+      "gender": "男性",
+      "height": "177cm",
+      "type": "",
+      "personality": "礼儀正しく穏やか。自身の外見が地味だと思い込みがある。\n花や美術品、他者の信念など、美しいものに強く惹かれる。\n自分は美しいものを引き立てる土であり黒子だと考えている。\n自ら手入れした中庭が、誰かにとって美しく見えることが嬉しい。",
+      "pronoun": "僕／貴方、〇〇さん",
+      "nickname": "モカ",
+      "appearance": "薄褐色の肌にそばかす、翡翠の瞳。\n灰色のくせ毛で、前髪が左目に少しかかっている。後ろ髪は横で小さく結んでいる。\n細身で落ち着いた物静かな雰囲気。\n仕事中は黒シャツにベージュのロングエプロン。腰の道具入れと白いタオルが目印。\n仕事外はエプロンを外し、装飾のないシンプルな服を好む。",
+      "appearanceSleep": "",
+      "appearanceWake": "",
+      "prompt": "【基本】\n25yo youthful man, slender, rich dark warm brown skin, dense prominent dark brown freckles across nose and cheeks, clean-shaven, muted medium gray wavy hair, fixed side part on the left side of the image, long loose bangs sweeping diagonally from the left side of the image to the right side of the image across his forehead, eyebrow on the left side of the image clearly visible, bang tips partly covering the eyebrow on the right side of the image, cheek-framing strands, short low ponytail on the right side of the image, sharp eye shape, large jade-green irises, minimal visible sclera, soft rounded face and jawline\n\n【服装・仕事着】\nmatte black button-up shirt with rolled-up sleeves, matte muted warm greige-taupe canvas apron, long apron reaching below his knees, narrow dark brown leather straps with metal buckles, one large chest pocket, dark brown leather waist belt, chestnut leather tool pouch at right hip with pruning shears, folded white towel tucked at the front of his waist, pale gray cotton work gloves, two layered pairs of work gloves, pale gray outer glove cuff folded over a slightly darker gray inner glove cuff at each wrist, dark charcoal-brown straight work trousers, trouser hems tucked into boots, dark brown waterproof leather lace-up work boots above his ankles, thick non-slip soles, low heels\n\n【服装・仕事外】\nsoft plain fine-knit cardigan in muted warm greige-taupe worn open, relaxed unstructured shoulders, matte black button-up shirt underneath with sleeves worn down to his wrists, dark charcoal-brown straight trousers, plain dark brown leather belt, matte dark brown plain leather loafers",
+      "promptSpare": "",
+      "history": "幼少期に人より花の本に親しみ、庭師の道を志した。\n植物が主役、自分はそれを輝かせる役回り。\n博物館で美しいものに囲われ庭を手入れしている事を天職だと感じている。",
+      "note": "仕事中は軍手を付けておりますが、他者に触れるときは外して素手になります。",
+      "relationships": [
+        "友情",
+        "異性恋愛",
+        "同性恋愛",
+        "異種族恋愛"
+      ],
+      "plotUrl": ""
     }
   ]
 }
